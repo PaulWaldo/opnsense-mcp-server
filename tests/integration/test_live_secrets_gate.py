@@ -1,4 +1,4 @@
-"""Live verification for HIGH-2: the OPNSENSE_ALLOW_SECRETS operator gate must hold
+"""Live verification for HIGH-2: the OPNSENSE_ALLOW_SENSITIVE operator gate must hold
 even when a caller explicitly requests include_sensitive=True.
 
 Usage:
@@ -13,7 +13,7 @@ Usage:
     python -m tests.integration.test_live_secrets_gate
 
 Requires a running OPNsense instance. Deliberately does NOT set
-OPNSENSE_ALLOW_SECRETS=true — the whole point is to prove the operator-side
+OPNSENSE_ALLOW_SENSITIVE=true — the whole point is to prove the operator-side
 gate wins over the caller-supplied argument. Never runs write operations.
 """
 
@@ -41,8 +41,8 @@ def _make_ctx(api: OPNsenseAPI, mgr: SavepointManager) -> MagicMock:
 
 
 async def main() -> int:
-    if os.environ.get("OPNSENSE_ALLOW_SECRETS", "").lower() == "true":
-        print(f"[{FAIL}] OPNSENSE_ALLOW_SECRETS=true is set — unset it to test the gate itself.")
+    if os.environ.get("OPNSENSE_ALLOW_SENSITIVE", "").lower() == "true":
+        print(f"[{FAIL}] OPNSENSE_ALLOW_SENSITIVE=true is set — unset it to test the gate itself.")
         return 2
 
     config = load_config()

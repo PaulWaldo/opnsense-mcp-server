@@ -1,6 +1,6 @@
 [project]
 name = "opnsense-mcp-server"
-version = "0.4.1"
+version = "0.4.2"
 description = "Secure MCP server for OPNsense firewall management via AI assistants"
 readme = "README.md"
 license = "MIT"
@@ -18,7 +18,7 @@ classifiers = [
     "Topic :: Security",
 ]
 dependencies = [
-    "fastmcp>=2.0",
+    "fastmcp>=2.0,<4",
 ]
 
 [project.urls]
